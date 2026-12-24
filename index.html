@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>The Immortal: Mokina el Inmortal</title>
+<meta name="description" content="A 3D fighting game. Mokina and Corky storm the evil castle of Evergreen Parque to save Christmas from El Skelepepino.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23c81e1e'/><path d='M50 8l9 50h13v9H57v22H43V67H28v-9h13z' fill='%23ffd23a'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Game view"></canvas>
+<div id="shade"></div>
+
+<div id="hud" aria-hidden="true">
+  <div class="side" id="p1"><img id="p1i" alt=""><div class="bars"><div class="nm" id="p1n"></div><div class="hp"><i class="lag" id="p1lag"></i><i class="fill" id="p1hp"></i></div><div class="mt"><i id="p1m"></i><span>SUPER READY: O</span></div></div></div>
+  <div class="mid"><div id="bname"></div><div id="clock">99</div><div id="chances"></div></div>
+  <div class="side r" id="p2"><img id="p2i" alt=""><div class="bars"><div class="nm" id="p2n"></div><div class="hp"><i class="lag" id="p2lag"></i><i class="fill" id="p2hp"></i></div><div class="mt"><i id="p2m"></i><span>SUPER READY</span></div></div></div>
+</div>
+<div id="combo"></div><div id="banner" role="status"></div><div id="subtitle"></div>
+
+<section class="screen" id="splash"><div class="logo"><small>THE</small><b>IMMORTAL</b><em>Mokina el Inmortal</em></div><button data-focus class="big">Click to enter</button><p>Turn your sound up.</p></section>
+
+<section class="screen" id="title"><div class="logo"><small>THE</small><b>IMMORTAL</b><em>Mokina el Inmortal</em></div>
+  <p class="lead">El Skelepepino has stolen Christmas and locked it in Evergreen Castle. Go get it back.</p>
+  <div class="row"><button id="start" data-focus class="big">START</button><button id="how">Controls</button></div>
+  <div id="howbox" class="panel"><h2>Controls</h2><table>
+    <tr><td><kbd>A</kbd> <kbd>D</kbd></td><td>Walk (hold away from the enemy to block)</td></tr><tr><td><kbd>W</kbd></td><td>Jump</td></tr><tr><td><kbd>S</kbd></td><td>Crouch</td></tr><tr><td><kbd>Space</kbd></td><td>Block</td></tr>
+    <tr><td><kbd>J</kbd></td><td>Punch</td></tr><tr><td><kbd>K</kbd></td><td>Heavy hit</td></tr><tr><td><kbd>L</kbd></td><td>Sword / dumpster slam</td></tr><tr><td><kbd>U</kbd></td><td>Throw: sword beam / garbage bag</td></tr><tr><td><kbd>I</kbd></td><td>Charge: mustache charge / wheelie</td></tr><tr><td><kbd>O</kbd></td><td>Super, when the yellow bar is full</td></tr><tr><td><kbd>Esc</kbd> <kbd>M</kbd></td><td>Pause, mute</td></tr></table>
+    <p>Hits chain: J, J, K, L, U, O. Arrow keys and gamepads work too.</p><button id="howx">Close</button></div></section>
+
+<section class="screen" id="select"><h1>Choose your fighter</h1><div class="cards">
+  <button class="card" id="pick-mokina"><b>MOKINA</b><span>Muscles and the Sword of Evergreen</span><i>Fast. Long reach. Calls down lightning.</i></button>
+  <button class="card" id="pick-corky"><b>CORKY</b><span>The white truck and the garbage bags</span><i>Tough. Rams, wheelies, flying trash.</i></button></div>
+  <div class="row"><button id="back">Back</button><button id="go" data-focus class="big">FIGHT</button></div></section>
+
+<section class="screen" id="story"><div class="where"><b id="st-title"></b><span id="st-place"></span></div><div id="st-box"><img id="st-img" alt=""><div><b id="st-name"></b><p id="st-text"></p></div><button data-focus>Next</button></div></section>
+
+<section class="screen dark" id="won"><img id="won-i" alt=""><h1 id="won-t"></h1><p id="won-n"></p><button id="won-b" data-focus class="big">Keep going</button></section>
+<section class="screen dark" id="lost"><img id="lost-i" alt=""><h1>You lost</h1><p id="lost-q"></p><p>You get <b>one more chance</b>. Lose again and you can’t play again.</p><button id="lost-b" data-focus class="big">Use my last chance</button></section>
+<section class="screen" id="over"><h1>Christmas is canceled</h1><p id="over-n"></p><button id="over-b" data-focus hidden>Back to the title</button></section>
+<section class="screen" id="ending"><h1>¡Christmas is saved!</h1><p>The cucumber is in the salad, the presents are back on 95th Street, and El Mokina se pone loca.</p><p id="end-s"></p><button id="end-b" data-focus class="big">Play again</button></section>
+
+<section id="pause"><div class="panel on"><h2>Paused</h2><div class="row"><button id="resume" class="big">Resume</button><button id="quit">Quit to title</button></div></div></section>
+<div id="corner"><button id="mute">Sound on</button><button id="pausebtn">Pause</button></div>
+<div id="touch" aria-hidden="true"><div class="pad"><button data-k="u" class="u">▲</button><button data-k="l" class="l">◀</button><button data-k="r" class="rr">▶</button><button data-k="d" class="d">▼</button></div><div class="acts"><button data-k="special">Throw</button><button data-k="special2">Charge</button><button data-k="super" class="s">Super</button><button data-k="light">Punch</button><button data-k="heavy">Heavy</button><button data-k="weapon">Weapon</button><button data-k="block" class="b">Block</button></div></div>
+<div id="loading"><div id="loadtxt">Loading…</div><div class="lb"><i id="loadbar"></i></div></div>
+<script src="js/config.js"></script><script src="js/engine.js"></script><script src="js/rig.js"></script><script src="js/audio.js"></script><script src="js/fighters.js"></script><script src="js/game.js"></script>
+</body>
+</html>
