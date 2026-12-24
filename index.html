@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="The Immortal"><meta name="theme-color" content="#120a24">
+<link rel="apple-touch-icon" href="assets/icon.png"><link rel="manifest" href="manifest.webmanifest">
 <title>The Immortal: Mokina el Inmortal</title>
 <meta name="description" content="A 3D fighting game. Mokina and Corky storm the evil castle of Evergreen Parque to save Christmas from El Skelepepino.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23c81e1e'/><path d='M50 8l9 50h13v9H57v22H43V67H28v-9h13z' fill='%23ffd23a'/></svg>">
@@ -19,15 +21,15 @@
 </div>
 <div id="combo"></div><div id="banner" role="status"></div><div id="subtitle"></div>
 
-<section class="screen" id="splash"><div class="logo"><small>THE</small><b>IMMORTAL</b><em>Mokina el Inmortal</em></div><button data-focus class="big">Click to enter</button><p>Turn your sound up.</p></section>
+<section class="screen" id="splash"><div class="logo"><small>THE</small><b>IMMORTAL</b><em>Mokina el Inmortal</em></div><button data-focus class="big"><span class="kb">Click to enter</span><span class="tc">Tap to enter</span></button><p>Turn your sound up.</p></section>
 
 <section class="screen" id="title"><div class="logo"><small>THE</small><b>IMMORTAL</b><em>Mokina el Inmortal</em></div>
   <p class="lead">El Skelepepino has stolen Christmas and locked it in Evergreen Castle. Go get it back.</p>
   <div class="row"><button id="start" data-focus class="big">START</button><button id="how">Controls</button></div>
-  <div id="howbox" class="panel"><h2>Controls</h2><table>
+  <div id="howbox" class="panel"><h2>Controls</h2><table class="tc"><tr><td><b>Left thumb</b></td><td>Walk, jump and crouch. Slide without lifting. Hold away from the enemy to block</td></tr><tr><td><b>Punch, Heavy</b></td><td>Quick hit, strong hit</td></tr><tr><td><b>Weapon</b></td><td>Sword / dumpster slam</td></tr><tr><td><b>Throw</b></td><td>Sword beam / garbage bag</td></tr><tr><td><b>Charge</b></td><td>Mustache charge / wheelie</td></tr><tr><td><b>Super</b></td><td>When the yellow bar is full</td></tr></table><table class="kb">
     <tr><td><kbd>A</kbd> <kbd>D</kbd></td><td>Walk (hold away from the enemy to block)</td></tr><tr><td><kbd>W</kbd></td><td>Jump</td></tr><tr><td><kbd>S</kbd></td><td>Crouch</td></tr><tr><td><kbd>Space</kbd></td><td>Block</td></tr>
     <tr><td><kbd>J</kbd></td><td>Punch</td></tr><tr><td><kbd>K</kbd></td><td>Heavy hit</td></tr><tr><td><kbd>L</kbd></td><td>Sword / dumpster slam</td></tr><tr><td><kbd>U</kbd></td><td>Throw: sword beam / garbage bag</td></tr><tr><td><kbd>I</kbd></td><td>Charge: mustache charge / wheelie</td></tr><tr><td><kbd>O</kbd></td><td>Super, when the yellow bar is full</td></tr><tr><td><kbd>Esc</kbd> <kbd>M</kbd></td><td>Pause, mute</td></tr></table>
-    <p>Hits chain: J, J, K, L, U, O. Arrow keys and gamepads work too.</p><button id="howx">Close</button></div></section>
+    <p class="kb">Hits chain: J, J, K, L, U, O. Arrow keys and gamepads work too.</p><p class="tc">Hits chain: Punch, Punch, Heavy, Weapon, Throw, Super.</p><button id="howx">Close</button></div></section>
 
 <section class="screen" id="select"><h1>Choose your fighter</h1><div class="cards">
   <button class="card" id="pick-mokina"><b>MOKINA</b><span>Muscles and the Sword of Evergreen</span><i>Fast. Long reach. Calls down lightning.</i></button>
@@ -44,6 +46,7 @@
 <section id="pause"><div class="panel on"><h2>Paused</h2><div class="row"><button id="resume" class="big">Resume</button><button id="quit">Quit to title</button></div></div></section>
 <div id="corner"><button id="mute">Sound on</button><button id="pausebtn">Pause</button></div>
 <div id="touch" aria-hidden="true"><div class="pad"><button data-k="u" class="u">▲</button><button data-k="l" class="l">◀</button><button data-k="r" class="rr">▶</button><button data-k="d" class="d">▼</button></div><div class="acts"><button data-k="special">Throw</button><button data-k="special2">Charge</button><button data-k="super" class="s">Super</button><button data-k="light">Punch</button><button data-k="heavy">Heavy</button><button data-k="weapon">Weapon</button><button data-k="block" class="b">Block</button></div></div>
+<div id="turn" role="alert"><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><g class="ph"><rect x="38" y="14" width="44" height="92" rx="8" fill="#2b1a5c" stroke="#ffd12e" stroke-width="5"/><circle cx="60" cy="95" r="4" fill="#ffd12e"/></g></svg><b>Turn your phone sideways</b><p>The Immortal is played in landscape. If nothing changes, turn off the rotation lock.</p></div>
 <div id="loading"><div id="loadtxt">Loading…</div><div class="lb"><i id="loadbar"></i></div></div>
 <script src="js/config.js"></script><script src="js/engine.js"></script><script src="js/rig.js"></script><script src="js/audio.js"></script><script src="js/fighters.js"></script><script src="js/game.js"></script>
 </body>

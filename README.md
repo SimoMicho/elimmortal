@@ -27,7 +27,9 @@ You get one extra chance for the whole run. Lose again and the game locks until 
 | O | Super, when the yellow bar is full |
 | Esc, M | Pause, mute |
 
-Hits chain in this order: J, J, K, L, U or I, O. Gamepads and touch screens work too.
+Hits chain in this order: J, J, K, L, U or I, O. Gamepads work too.
+
+**iPhone, iPad and Android:** open the online version and turn the device sideways. Touch buttons appear by themselves. On an iPhone, Share > Add to Home Screen gives you the game in full screen. Needs iOS 16.4 or later.
 
 ## Files
 

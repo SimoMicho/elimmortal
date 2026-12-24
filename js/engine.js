@@ -118,13 +118,14 @@ function init(canvas) {
 }
 function resize(w, h) {
   if (w === W && h === H) return; W = w; H = h; for (const k in fb) { const f = fb[k]; if (Array.isArray(f)) f.forEach(x => { gl.deleteTexture(x.t); gl.deleteFramebuffer(x.f); }); else { if (f.t) gl.deleteTexture(f.t); (f.r || []).forEach(r => gl.deleteRenderbuffer(r)); gl.deleteFramebuffer(f.f); } }
-  const s = Math.min(4, gl.getParameter(gl.MAX_SAMPLES)), ms = { f: gl.createFramebuffer(), r: [gl.createRenderbuffer(), gl.createRenderbuffer()] }; gl.bindFramebuffer(gl.FRAMEBUFFER, ms.f);
+  const s = Math.min(4, (gl.getInternalformatParameter(gl.RENDERBUFFER, HF.i, gl.SAMPLES) || [0])[0] || 0), ms = { f: gl.createFramebuffer(), r: [gl.createRenderbuffer(), gl.createRenderbuffer()] }; gl.bindFramebuffer(gl.FRAMEBUFFER, ms.f);
   gl.bindRenderbuffer(gl.RENDERBUFFER, ms.r[0]); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, s, HF.i, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, ms.r[0]);
   gl.bindRenderbuffer(gl.RENDERBUFFER, ms.r[1]); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, s, gl.DEPTH_COMPONENT24, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, ms.r[1]);
   fb = { ms, hdr: target(w, h), bl: [] }; let a = w, b = h; for (let i = 0; i < 6; i++) { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); fb.bl.push(target(a, b)); }
 }
 async function load(name) {
   if (models[name]) return models[name]; const src = window.MODELS[name]; if (!src) throw new Error('Missing model ' + name);
+  if (typeof DecompressionStream === 'undefined') throw new Error('this browser is too old for the game. On iPhone or iPad, update to iOS 16.4 or later.');
   const s = atob(src.data), z = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) z[i] = s.charCodeAt(i); src.data = null;
   const raw = await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); const m = { name, joints: src.meta.joints, meshes: [] }; window.MODELS[name] = null;
   for (const q of src.meta.meshes) {
